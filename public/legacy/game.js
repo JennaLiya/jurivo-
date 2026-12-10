@@ -31,8 +31,8 @@ const BD=[
 ["lv3","A","Associate","Reach level 3",g=>lvl(g.xp)>=3],
 ["quest","Q","Quest master","Finish 10 quests",g=>g.s.quests>=10],
 ["sweep","W","Clean sweep","Finish all 3 daily quests",g=>g.s.sweeps>=1]];
-const PALS=[["yellow", "Yellow & White", "#FFFFFF", "#FFC800", "#1A1A1A"], ["forest", "Forest & Brass", "#E9E4D0", "#1F5B3A", "#12301F"], ["plum", "Plum & Saffron", "#F1E3D8", "#7A1F5C", "#2E1033"], ["charcoal", "Charcoal & Marigold", "#F0EBDD", "#E3A008", "#1A1A1A"], ["beige", "Beige & Brick", "#EFE4CF", "#B3201F", "#3A0D12"]];
-function curPal(){try{return localStorage.getItem("jurivo_palette")||"forest"}catch(e){return"forest"}}
+const PALS=[["studio", "Studio Mono", "#FFFFFF", "#111113", "#E8E8EB"], ["yellow", "Yellow & White", "#FFFFFF", "#FFC800", "#1A1A1A"], ["forest", "Forest & Brass", "#E9E4D0", "#1F5B3A", "#12301F"], ["plum", "Plum & Saffron", "#F1E3D8", "#7A1F5C", "#2E1033"], ["charcoal", "Charcoal & Marigold", "#F0EBDD", "#E3A008", "#1A1A1A"], ["beige", "Beige & Brick", "#EFE4CF", "#B3201F", "#3A0D12"]];
+function curPal(){try{return localStorage.getItem("jurivo_palette")||"studio"}catch(e){return"studio"}}
 function setPal(id){document.documentElement.dataset.palette=id;try{localStorage.setItem("jurivo_palette",id)}catch(e){}
  const m=document.querySelector('meta[name="theme-color"]');const p=PALS.find(x=>x[0]===id);if(m&&p)m.setAttribute("content",p[3])}
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};

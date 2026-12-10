@@ -1,6 +1,6 @@
 /* Jurivo service worker: offline after the first visit.
    Change VERSION whenever you deploy a new build so users get the update. */
-const VERSION = "jurivo-next-v2";
+const VERSION = "jurivo-next-v3";
 const SHELL = ["/", "/manifest.webmanifest", "/legacy/app.js", "/legacy/game.js", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png"];
 
 // Save the page shell plus every Next.js asset the page points to, so the first offline visit works.

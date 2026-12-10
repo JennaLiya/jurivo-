@@ -169,9 +169,9 @@ const CK=["Conflict check cleared in every jurisdiction","Client agreed to share
 const DOW={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
 
 /* ---------- State ---------- */
-const S={tab:"atlas",type:"all",area:"",q:"",open:false,sel:null,sh:null,cur:null,conn:{},chat:{},unread:{},team:[],matters:[],dl:[],off:{},pb:{},ver:0,reg:null,vf:{m:"",d:"",q:"",w:{}},rchk:{},hub:"pay",gw:"",sk:{},mem:[],mood:[],sd:{},brief:{time:"08:00",ch:"push"},gps:{g:"",y:"",s:{}},gx:null,pm:{},inv:[],intg:{},sug:[],hx:null,pn:"You",pr:"Advocate · Your chambers",pbio:"",pa:"",theme:"auto",poll:0,pv:{},rc:0,mt:"",an:null,mt2:"build",xt:-1,lq:"",ck:[0,0,0,0],names:true,cc:"",sort:"rel",fav:{},favOnly:false,posts:[],help:{},seen:0,cmpA:"India",cmpB:"UAE",wt:"",gt:0};
-const TABS=[["atlas","Atlas",'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'],["law","Law",'<path d="M12 3v18M7 21h10M5 7h14M5 7l-2.5 6a3 3 0 0 0 5 0zM19 7l-2.5 6a3 3 0 0 0 5 0z"/>'],["experts","Experts",'<circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15 14.5a5 5 0 0 1 6.5 5"/>'],["matters","Matters",'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>'],["grow","Grow",'<path d="M4 20V9M10 20V5M16 20v-8M22 20H2"/>'],["hub","Hub",'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M15 15h3"/>'],["chats","Chats",'<path d="M4 5h16v11H9l-5 4z"/>'],["me","Me",'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>']];
-const TTL={atlas:"Jurivo",law:"Every area of law",experts:"Expert circle",matters:"Matters",chats:"Chats",hub:"Hub",grow:"Grow",me:"You"};
+const S={tab:"home",nb:0,type:"all",area:"",q:"",open:false,sel:null,sh:null,cur:null,conn:{},chat:{},unread:{},team:[],matters:[],dl:[],off:{},pb:{},ver:0,reg:null,vf:{m:"",d:"",q:"",w:{}},rchk:{},hub:"pay",gw:"",sk:{},mem:[],mood:[],sd:{},brief:{time:"08:00",ch:"push"},gps:{g:"",y:"",s:{}},gx:null,pm:{},inv:[],intg:{},sug:[],hx:null,pn:"You",pr:"Advocate · Your chambers",pbio:"",pa:"",theme:"auto",poll:0,pv:{},rc:0,mt:"",an:null,mt2:"build",xt:-1,lq:"",ck:[0,0,0,0],names:true,cc:"",sort:"rel",fav:{},favOnly:false,posts:[],help:{},seen:0,cmpA:"India",cmpB:"UAE",wt:"",gt:0};
+const TABS=[["home","Dashboard",'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],["atlas","Atlas",'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'],["law","Law",'<path d="M12 3v18M7 21h10M5 7h14M5 7l-2.5 6a3 3 0 0 0 5 0zM19 7l-2.5 6a3 3 0 0 0 5 0z"/>'],["experts","Experts",'<circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15 14.5a5 5 0 0 1 6.5 5"/>'],["matters","Matters",'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>'],["grow","Grow",'<path d="M4 20V9M10 20V5M16 20v-8M22 20H2"/>'],["hub","Hub",'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M15 15h3"/>'],["chats","Chats",'<path d="M4 5h16v11H9l-5 4z"/>'],["me","Me",'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>']];
+const TTL={home:"Dashboard",atlas:"Atlas",law:"Every area of law",experts:"Expert circle",matters:"Matters",chats:"Chats",hub:"Hub",grow:"Grow",me:"You"};
 
 /* ---------- Helpers ---------- */
 function ini(n){return n.replace(/^(Dr\.|Eng\.)\s+/,"").split(" ").map(x=>x[0]).slice(0,2).join("")}
@@ -524,14 +524,61 @@ return '<div class="li" style="margin-top:6px;padding:12px"><span class="av" sty
 +'<h2>Share and install</h2><p class="lead">Send Jurivo to a colleague. It works on phones and laptops.</p><div class="row" style="margin:0 0 12px"><button class="btn" data-a="share">Share Jurivo</button><button class="btn o" data-a="tour">Quick tour</button></div><div id="inst"></div><h2>Your data</h2><p class="lead">'+(STORE?"Synced to your Jurivo account.":"Saved on this device.")+'</p><div class="row" style="margin-top:0"><button class="btn o" data-a="export">Export data</button><button class="btn o" data-a="reset">Reset app</button></div>'
 +'<h2>Appearance</h2><div class="seg" role="group" aria-label="Theme">'+[["auto","Auto"],["light","Light"],["dark","Dark"]].map(x=>'<button data-a="theme" data-v="'+x[0]+'" aria-pressed="'+(S.theme===x[0])+'">'+x[1]+'</button>').join("")+'</div><p class="meta w tiny">All lawyers, experts, matters and replies are placeholders for this prototype. Registration checks are done by you on the official registers.</p>'}
 
+/* ---------- Dashboard ---------- */
+const IC={
+srch:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+share:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>',
+plus:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+doc:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+up:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+chev:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
+x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+gear:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'};
+function tb(a,v,ic,t,cls){return '<button class="tb'+(cls?" "+cls:"")+'" data-a="'+a+'"'+(v?' data-v="'+v+'"':"")+'>'+ic+'<span>'+t+'</span></button>'}
+function sfoot(){return '<div class="sfoot">'+(S.nb?"":'<div class="note"><button class="nx" data-a="nbx" aria-label="Dismiss">'+IC.x+'</button><b>Sample profiles</b><p>Jurivo is a prototype. Every lawyer and expert here is a placeholder.</p><div><button class="tb" data-a="nbx"><span>Dismiss</span></button><button class="tb dk" data-a="tour"><span>Quick tour</span></button></div></div>')
++'<button class="nv" data-a="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Share Jurivo</button>'
++'<button class="nv" data-a="tab" data-v="me">'+IC.gear+'Settings</button>'
++'<button class="who" data-a="tab" data-v="me"><span class="av" style="background:var(--ink);color:var(--bg)">'+esc(ini(S.pn))+'</span><span class="lt"><b>'+esc(S.pn)+'</b><span class="meta">'+esc(S.pr)+'</span></span>'+IC.chev+'</button></div>'}
+const TZO={};function tzo(tz){if(!(tz in TZO))TZO[tz]=offMin(tz);return TZO[tz]}
+function kpi(l,v,d,s){return '<div class="kpi"><span class="kl">'+l+'</span><b class="kv">'+v+'</b><span class="kd">'+IC.up+'<b>'+d+'</b> '+s+'</span></div>'}
+function chh(t,act){return '<div class="chh"><h3>'+t+'</h3>'+(act||"")+'</div>'}
+function smooth(pts){let d="M"+pts[0][0].toFixed(1)+","+pts[0][1].toFixed(1);for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;d+=" C"+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+","+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+" "+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+","+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+" "+p2[0].toFixed(1)+","+p2[1].toFixed(1)}return d}
+function ticks(top){return '<div class="yax">'+[1,.8,.6,.4,.2,0].map(f=>'<span>'+Math.round(top*f)+'</span>').join("")+'</div>'}
+function home(){
+const law=P.filter(p=>p.k==="law"),ex=P.filter(p=>p.k==="exp"),N=P.length||1,ctry=new Set(P.map(p=>p.cc)).size,open=P.filter(p=>clk(p).o).length,nc=Object.keys(S.conn).length,pct=n=>Math.round(n/N*100);
+/* bars: lawyers per field */
+const fc=FAM.map((f,i)=>({n:f[0].split(/[ &]/)[0],full:f[0],c:law.filter(p=>p.a.some(a=>AR[a].f===i)).length})).sort((a,b)=>b.c-a.c).slice(0,4).reverse();
+const bmax=Math.max(5,Math.ceil(Math.max(...fc.map(x=>x.c))*1.15/5)*5);
+const bars='<div class="plot">'+ticks(bmax)+'<div class="bcols">'+fc.map((x,i)=>'<div class="bc" title="'+esc(x.full)+': '+x.c+' lawyers"><div class="bp"><i class="bt" style="height:'+Math.min(100,x.c/bmax*100+22).toFixed(1)+'%"></i><i class="bf s'+i+'" style="height:'+(x.c/bmax*100).toFixed(1)+'%"><em>'+x.c+'</em></i></div></div>').join("")+'</div></div><div class="xax"><span>Field</span>'+fc.map(x=>'<span>'+esc(x.n)+'</span>').join("")+'</div>';
+/* rings: who is reachable */
+const rv=[["Open now",open/N],["Lawyers",law.length/N],["Experts",ex.length/N],["Countries",ctry/Math.max(ctry,CT.length)]];
+const rings='<svg class="rings" viewBox="0 0 200 200" role="img" aria-label="Open now '+pct(open)+'%, lawyers '+pct(law.length)+'%, experts '+pct(ex.length)+'%">'+rv.map((r,i)=>{const R=88-i*17,C=2*Math.PI*R,L=.75*C;return '<circle class="rt" cx="100" cy="100" r="'+R+'" stroke-dasharray="'+L.toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(180 100 100)"/><circle class="rf r'+i+'" cx="100" cy="100" r="'+R+'" stroke-dasharray="'+(L*r[1]).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(180 100 100)"><title>'+r[0]+': '+Math.round(r[1]*100)+'%</title></circle>'}).join("")+'</svg><div class="rleg">'+rv.map((r,i)=>'<span><i class="r'+i+'"></i>'+r[0]+' <b>'+Math.round(r[1]*100)+'%</b></span>').join("")+'</div>';
+/* lines: who is in court hours over the next 24 hours */
+const now=new Date(),u0=now.getUTCHours()*60,lo=-now.getTimezoneOffset(),inH=(p,h)=>{const m=((u0+h*60+tzo(p.tz))%1440+1440)%1440;return m>=540&&m<1020};
+const sL=[],sE=[];for(let h=0;h<24;h++){sL.push(law.filter(p=>inH(p,h)).length);sE.push(ex.filter(p=>inH(p,h)).length)}
+const lmax=Math.max(5,Math.ceil(Math.max(...sL,...sE)*1.2/5)*5),pt=(s)=>s.map((v,i)=>[i/23*300,150-v/lmax*140]);
+const pl2=smooth(pt(sL)),pe2=smooth(pt(sE));
+const lines='<div class="plot">'+ticks(lmax)+'<svg class="lines" viewBox="0 0 300 150" preserveAspectRatio="none" role="img" aria-label="Lawyers and experts in court hours over the next 24 hours"><path class="la" d="'+pl2+' L300,150 L0,150Z"/><path class="ll" d="'+pl2+'"/><path class="le" d="'+pe2+'"/></svg></div><div class="xax"><span>Hour</span>'+[0,4,8,12,16,20].map(h=>'<span>'+(h?String(Math.floor(((u0+lo)/60+h)%24+24)%24).padStart(2,"0")+':00':"Now")+'</span>').join("")+'</div>';
+/* table */
+const ids=Object.keys(S.conn).concat(Object.keys(S.fav)).filter((v,i,a)=>PM[v]&&a.indexOf(v)===i);
+P.slice().sort((a,b)=>clk(b).o-clk(a).o).forEach(p=>{if(ids.length<8&&ids.indexOf(p.id)<0)ids.push(p.id)});
+const rows=ids.slice(0,8).map(id=>{const p=PM[id],c=clk(p),tg=p.k==="law"?p.a.map(a=>AR[a].n):[ET[p.x][0]],mine=S.conn[id]?"Connected":S.fav[id]?"Saved":"";
+return '<button class="tr" data-a="sel" data-v="'+p.id+'"><span class="td nm">'+mono(p)+'<span class="lt"><b>'+esc(p.n)+'</b><span class="meta">'+esc(p.t)+'</span></span></span><span class="td hm">'+esc(p.city)+'<small>'+esc(dn(p.cc))+'</small></span><span class="td hm">'+c.t+'<small>local time</small></span><span class="td tg hs2">'+tg.slice(0,2).map(x=>'<i>'+esc(x)+'</i>').join("")+(tg.length>2?'<i>+'+(tg.length-2)+'</i>':"")+'</span><span class="td sx"><span class="pz'+(c.o?" on":"")+'"><i></i>'+(c.o?"In court hours":"After hours")+'</span><small>'+(mine||(p.k==="law"?"Lawyer":"Expert"))+'</small></span>'+IC.chev+'</button>'}).join("");
+return '<div class="kpis">'+kpi("Lawyers",law.length,ctry,"countries covered")+kpi("Experts",ex.length,ET.length,"expert fields")+kpi("Open right now",open,pct(open)+"%","of the network")+kpi("Your connections",nc,S.matters.length,"matters saved")+'</div>'
++'<div class="charts"><section class="ch">'+chh("Lawyers by field",tb("tab","law",IC.doc,"Fields"))+'<span class="cap">Lawyers</span>'+bars+'</section>'
++'<section class="ch">'+chh("Reach",tb("tab","atlas",IC.srch,"",'ic')+tb("tab","experts",IC.doc,"Experts"))+rings+'</section>'
++'<section class="ch">'+chh("Court hours",tb("tab","matters",IC.doc,"Plan"))+'<span class="cap">Profiles open · next 24h</span>'+lines+'<div class="rleg"><span><i class="r0"></i>Lawyers</span><span><i class="r2"></i>Experts</span></div></section></div>'
++'<div class="sech"><h2>Your network</h2><div class="tact">'+'<button class="ib" data-a="tab" data-v="atlas" aria-label="Search the atlas">'+IC.srch+'</button>'+tb("tab","atlas",IC.doc,"Atlas")+tb("newm","",IC.plus,"New matter","dk")+'</div></div>'
++'<div class="tbl"><div class="th"><span>'+P.length+' people</span><span class="hm">Location</span><span class="hm">Time</span><span class="hs2">Fields</span><span>Status</span><span></span></div>'+rows+'</div>'}
+
 /* ---------- Render ---------- */
-const VIEWS={atlas,law,experts,matters,hub,grow,chats,me};
+const VIEWS={home,atlas,law,experts,matters,hub,grow,chats,me};
 function applyTheme(){if(S.theme==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.dataset.theme=S.theme}
 function draw(){const t=S.tab,ic=t==="chats"&&S.cur!==null,u=Object.keys(S.unread).length,sc=$("scr"),keep=sc.dataset.t===t&&!ic?sc.scrollTop:0;
 $("app").className=ic?"ic":"";
-$("top").innerHTML=ic?'<button class="ib" data-a="back" aria-label="Back">‹</button><h1>'+esc(PM[S.cur].n)+'</h1>':'<h1>'+TTL[t]+'</h1><button class="ib" data-a="share" aria-label="Share Jurivo">↗</button>';
+$("top").innerHTML=ic?'<button class="ib" data-a="back" aria-label="Back">‹</button><h1>'+esc(PM[S.cur].n)+'</h1>':'<h1>'+TTL[t]+'</h1><div class="tact"><button class="ib" data-a="tab" data-v="atlas" aria-label="Search the atlas">'+IC.srch+'</button>'+tb("share","",IC.share,"Share")+tb("newm","",IC.plus,"New matter","dk")+'</div>';
 sc.innerHTML=VIEWS[t]();sc.dataset.t=t;sc.scrollTop=keep;
-$("tabs").innerHTML='<div class="brand">jurivo</div>'+TABS.map(x=>'<button data-a="tab" data-v="'+x[0]+'" aria-current="'+(t===x[0])+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+x[2]+'</svg>'+x[1]+(x[0]==="chats"&&u?'<span class="dot">'+u+'</span>':"")+'</button>').join("");
+$("tabs").innerHTML='<div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 2c1.2 7.6 6.4 12.8 14 14-7.6 1.2-12.8 6.4-14 14-1.2-7.6-6.4-12.8-14-14C9.6 14.8 14.8 9.6 16 2z"/><rect x="11" y="11" width="10" height="10" rx="1.5"/></svg></span><b>jurivo</b><button class="ib" data-a="tab" data-v="atlas" aria-label="Search the atlas">'+IC.srch+'</button></div>'+TABS.map(x=>'<button class="nv" data-a="tab" data-v="'+x[0]+'" aria-current="'+(t===x[0])+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+x[2]+'</svg>'+x[1]+(x[0]==="chats"&&u?'<span class="dot">'+u+'</span>':"")+'</button>').join("")+sfoot();
 $("ov").innerHTML=sheet()+(ic?'<div class="snd"><input class="fi" id="mi" placeholder="Write a message" aria-label="Message"><button class="btn" id="sd">Send</button></div>':"");
 sc.style.paddingBottom=ic?"84px":"22px";if(ic)sc.scrollTop=1e9;if(S.sh&&S.sh.k==="share")makeQR();if(S.sh&&S.sh.k==="book")binfo();
 if(t==="atlas")startGlobe();if(t==="me")inst();
@@ -711,6 +758,8 @@ case"reset":NOSAVE=1;try{localStorage.removeItem(KEY)}catch(_){}if(STORE)STORE.d
 case"cl":S.sh={k:"cl",q:""};break;
 case"cc":S.cc=v;S.sh=null;S.tab="atlas";if(v)focusC(v);break;
 case"clrcc":S.cc="";break;
+case"nbx":S.nb=1;break;
+case"newm":S.tab="matters";S.mt2="build";S.cur=null;S.sh=null;break;
 case"favs":S.favOnly=!S.favOnly;break;
 case"fav":toggle(S.fav,v);toast(S.fav[v]?"Saved":"Removed from saved");break;
 case"zin":G.tz=Math.min(2.8,(G.tz||G.zoom)*1.35);return;
@@ -745,7 +794,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.sh){closeSheet();
 
 /* ---------- Persistence, install, export ---------- */
 const KEY="jurivo_v2";let NOSAVE=0,STORE=null,PT=0,DK=null;
-const SAVE=["conn","chat","unread","team","matters","dl","off","pb","ver","reg","vf","rchk","hub","gw","sk","mem","mood","sd","brief","gps","pm","inv","intg","sug","pn","pr","pbio","pa","theme","poll","pv","rc","mt","ck","names","fav","posts","help","seen","cmpA","cmpB"];
+const SAVE=["conn","chat","unread","team","matters","dl","off","pb","ver","reg","vf","rchk","hub","gw","sk","mem","mood","sd","brief","gps","pm","inv","intg","sug","pn","pr","pbio","pa","theme","poll","pv","rc","mt","ck","names","fav","posts","help","seen","cmpA","cmpB","nb"];
 function snap(){const o={ts:Date.now()};SAVE.forEach(k=>{o[k]=S[k]});return o}
 function load(o){if(!o)return;SAVE.forEach(k=>{if(o[k]!==undefined)S[k]=o[k]});S.team=(S.team||[]).filter(id=>PM[id]);Object.keys(S.conn).forEach(id=>{if(!PM[id])delete S.conn[id]})}
 function persist(){if(NOSAVE)return;clearTimeout(PT);PT=setTimeout(()=>{const j=JSON.stringify(snap());try{localStorage.setItem(KEY,j)}catch(e){}if(STORE)STORE.set({j}).catch(()=>{})},600)}
