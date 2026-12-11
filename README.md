@@ -59,6 +59,10 @@ Everything, including XP and badges, is saved in the user's browser (`localStora
 - Sign-in: email link, from the "Sign in to sync" button (`components/CloudSync.tsx`).
 - When signed in, the app snapshot and game progress are copied to `public.user_state`; on sign-in the cloud copy wins.
 - Backend: a trigger on `auth.users` creates `public.profiles` and `public.user_state` rows on signup. Row level security lets each user read and write only their own rows.
+- Community wall: real `posts`, `post_replies` and `post_helpful` tables, readable by everyone and updated live (Supabase Realtime). The server stamps author names and limits posting to 10 posts / 30 replies an hour.
+- Directory: people list themselves from the account panel (top right). Listed `profiles` are public and appear on the Atlas and Experts screens next to the sample profiles, marked "Member".
+- Matters: whenever the app saves, a database trigger copies saved matters into `public.matters` and the name / headline / bio into `public.profiles`.
+- Verified XP: `public.my_xp()` and `public.leaderboard()` count XP on the server from real rows (posts, replies, helpful votes received, matters, being listed), so it cannot be edited in the browser.
 - Schema lives in `supabase/migrations/` (already applied to the project).
 - Optional env vars (Netlify > Site configuration > Environment variables): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. The publishable key is safe to expose; never put the secret / service_role key in the frontend.
 - In Supabase > Authentication > URL Configuration, set the Site URL to the live site and add it (and `http://localhost:3000`) to Redirect URLs, or sign-in links will point to the wrong place.
