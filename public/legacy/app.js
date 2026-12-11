@@ -827,10 +827,10 @@ Promise.all([claude.use("user"),claude.use("db")]).then(r=>{const u=r[0],d=r[1];
 window.jurivoAttachStore=function(ref){return ref.get().then(sn=>{STORE=ref;if(sn.exists){try{load(JSON.parse(sn.data().j))}catch(e){}}else persist();applyTheme();draw()})};
 window.jurivoDetachStore=function(){STORE=null};
 window.jurivoSetPosts=function(list){CLOUD_POSTS=Array.isArray(list)?list:null;if(S.tab==="law"&&!(document.activeElement&&/^(wt|rp_)/.test(document.activeElement.id||"")))draw()};
-window.jurivoAddPeople=function(list){for(let i=P.length-1;i>=0;i--)if(P[i].real){delete PM[P[i].id];P.splice(i,1)}
+window.jurivoAddPeople=function(list){for(let i=P.length-1;i>=0;i--)if(P[i].real){const c=P[i].cc;if(PC[c])PC[c]--;delete PM[P[i].id];P.splice(i,1)}
 (list||[]).forEach(r=>{const cc=r.country||"";const ref=P.find(x=>x.cc===cc),ct=CT.find(x=>x.n===cc);const exp=r.kind==="exp";const xi=exp?Math.max(0,ET.findIndex(e=>e[0]===(r.areas||[])[0])):0;
 const o={id:"U"+r.id,real:1,k:exp?"exp":"law",n:r.display_name||"Member",city:r.city||"",cc,lat:ref?ref.lat:ct?ct.lat:20,lon:ref?ref.lon:ct?ct.lon:0,tz:ref?ref.tz:"UTC",y:r.years||0,l:r.languages||"",a:exp?[]:(r.areas||[]).map(n=>AI[n]).filter(v=>v!==undefined)};
 if(exp){o.x=xi;o.t=r.headline||ET[xi][0];o.sp=r.bio||""}else{o.t=r.headline||"Lawyer"}
-P.push(o);PM[o.id]=o});draw()};
+o.v=vec(o.lat,o.lon);PC[cc]=(PC[cc]||0)+1;P.push(o);PM[o.id]=o});draw()};
 window.JURIVO_META={areas:AR.map(a=>a.n),expertTypes:ET.map(e=>e[0]),countries:CT.map(c=>c.n)};
 if(!S.seen)S.sh={k:"wel"};draw();setTimeout(()=>{$("sp").classList.add("x")},1200);
