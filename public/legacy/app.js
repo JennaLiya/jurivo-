@@ -810,4 +810,7 @@ window.addEventListener("hashchange",()=>{const t=location.hash.slice(1);if(TB.i
 (function(){if(!window.claude||!claude.use)return;
 claude.use("desktop").then(x=>{DK=x;inst()}).catch(()=>{});
 Promise.all([claude.use("user"),claude.use("db")]).then(r=>{const u=r[0],d=r[1];if(!u||!d)return;return u.id().then(id=>{if(!id)return;const ref=d.doc("data/users/"+id+"/state");return ref.get().then(sn=>{STORE=ref;if(sn.exists){try{load(JSON.parse(sn.data().j))}catch(e){}}applyTheme();return u.me().then(m=>{if(m&&m.name&&S.pn==="You")S.pn=m.name;draw()})})})}).catch(()=>{})})();
+/* Cloud sync seam: components/CloudSync.tsx hands in a Supabase-backed store with get/set/delete. */
+window.jurivoAttachStore=function(ref){return ref.get().then(sn=>{STORE=ref;if(sn.exists){try{load(JSON.parse(sn.data().j))}catch(e){}}else persist();applyTheme();draw()})};
+window.jurivoDetachStore=function(){STORE=null};
 if(!S.seen)S.sh={k:"wel"};draw();setTimeout(()=>{$("sp").classList.add("x")},1200);
