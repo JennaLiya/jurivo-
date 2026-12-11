@@ -17,7 +17,7 @@ import AccountPanel from "./AccountPanel";
 
 type LegacyPost = {
   k: string; by: "cloud"; an: string; ah: string; a: string; t: string;
-  rp: { n: string; t: string }[]; h: number; mh: boolean; mine: boolean; ago: string;
+  rp: { n: string; t: string; at: string }[]; h: number; mh: boolean; mine: boolean; at: string;
 };
 
 type Cloud = {
@@ -44,14 +44,6 @@ function waitForLegacy(w: LegacyWindow): Promise<void> {
     const tick = () => (w.jurivoAttachStore && w.JURIVO_GAME && w.jurivoSetPosts ? resolve() : setTimeout(tick, 250));
     tick();
   });
-}
-
-function ago(iso: string): string {
-  const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
-  if (s < 60) return "just now";
-  if (s < 3600) return Math.floor(s / 60) + "m ago";
-  if (s < 86400) return Math.floor(s / 3600) + "h ago";
-  return Math.floor(s / 86400) + "d ago";
 }
 
 function friendly(e: unknown): Error {
@@ -85,9 +77,9 @@ export default function CloudSync() {
         .sort((a, b) => a.created_at.localeCompare(b.created_at));
       return {
         k: "c" + p.id, by: "cloud", an: p.author_name || "Member", ah: p.author_headline || "",
-        a: p.area, t: p.body, rp: replies.map((r) => ({ n: r.author_name || "Member", t: r.body })),
+        a: p.area, t: p.body, rp: replies.map((r) => ({ n: r.author_name || "Member", t: r.body, at: r.created_at })),
         h: votes.length, mh: !!me && votes.some((v) => v.user_id === me), mine: !!me && p.author_id === me,
-        ago: ago(p.created_at),
+        at: p.created_at,
       };
     });
     w.jurivoSetPosts?.(list);
@@ -97,7 +89,7 @@ export default function CloudSync() {
     const w = window as LegacyWindow;
     const { data } = await supabase
       .from("profiles")
-      .select("id, display_name, headline, bio, kind, city, country, areas, languages, years")
+      .select("id, display_name, headline, bio, kind, city, country, areas, languages, years, created_at, updated_at")
       .eq("listed", true)
       .limit(500);
     if (data) w.jurivoAddPeople?.(data);
