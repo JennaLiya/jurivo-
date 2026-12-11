@@ -1,6 +1,6 @@
 /* Jurivo service worker: offline after the first visit.
    Change VERSION whenever you deploy a new build so users get the update. */
-const VERSION = "jurivo-next-v3";
+const VERSION = "jurivo-next-v4";
 const SHELL = ["/", "/manifest.webmanifest", "/legacy/app.js", "/legacy/game.js", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png"];
 
 // Save the page shell plus every Next.js asset the page points to, so the first offline visit works.
@@ -27,6 +27,8 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
+  // Never cache Supabase (auth + live data): always go to the network.
+  if (new URL(req.url).hostname.endsWith(".supabase.co")) return;
   if (req.mode === "navigate") {
     e.respondWith(
       fetch(req).then((res) => { const copy = res.clone(); caches.open(VERSION).then((c) => c.put("/", copy)); return res; })

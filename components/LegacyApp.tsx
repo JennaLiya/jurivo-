@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useEffect, useState } from "react";
+import CloudSync from "./CloudSync";
 
 /*
   The Jurivo screens are drawn by the original vanilla module in /public/legacy/app.js.
@@ -27,6 +28,7 @@ export default function LegacyApp() {
       <Script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" strategy="afterInteractive" />
       <Script src="/legacy/app.js" strategy="afterInteractive" onLoad={() => setCoreReady(true)} />
       {coreReady && <Script src="/legacy/game.js" strategy="afterInteractive" />}
+      <CloudSync />
     </>
   );
 }

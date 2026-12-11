@@ -42,7 +42,7 @@ function lvl(xp){let l=1;LV.forEach((v,i)=>{if(xp>=v[0])l=i+1});return l}
 function fresh(){return{xp:0,streak:0,best:0,last:"",badges:{},s:{profiles:0,countries:0,tabs:0,analyses:0,guard:0,regs:0,interviews:0,fav:0,conn:0,team:0,matters:0,dl:0,inv:0,posts:0,mood:0,mem:0,rchk:0,quests:0,sweeps:0},seen:{p:{},c:{},t:{}},cnt:{},day:null}}
 let G;try{G=JSON.parse(localStorage.getItem(GK))||fresh()}catch(e){G=fresh()}
 G=Object.assign(fresh(),G);G.s=Object.assign(fresh().s,G.s);
-function save(){try{localStorage.setItem(GK,JSON.stringify(G))}catch(e){}}
+function save(){try{localStorage.setItem(GK,JSON.stringify(G))}catch(e){}if(window.JURIVO_CLOUD&&JURIVO_CLOUD.saveGame)JURIVO_CLOUD.saveGame(G)}
 function pick3(seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;const a=QP.slice(),o=[];for(let i=0;i<3;i++){h=(h*1103515245+12345)>>>0;o.push(a.splice(h%a.length,1)[0].id)}return o}
 function newDay(){const t=dstr();if(G.day&&G.day.d===t)return;
  if(G.last===yday())G.streak++;else G.streak=1;
@@ -125,5 +125,5 @@ document.addEventListener("change",()=>setTimeout(check,150),true);
 setInterval(check,2000);
 const topEl=document.getElementById("top");if(topEl)new MutationObserver(()=>draw()).observe(topEl,{childList:true});
 setPal(curPal());newDay();badges();draw();
-window.JURIVO_GAME={open:openSheet,state:()=>G};
+window.JURIVO_GAME={open:openSheet,state:()=>G,load:g=>{if(!g||typeof g!=="object")return;G=Object.assign(fresh(),g);try{localStorage.setItem(GK,JSON.stringify(G))}catch(e){}newDay();badges();draw()}};
 })();
