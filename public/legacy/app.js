@@ -545,6 +545,9 @@ doc:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v
 up:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
 chev:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
 x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+globe:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
+chat:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+cal:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
 gear:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'};
 function tb(a,v,ic,t,cls){return '<button class="tb'+(cls?" "+cls:"")+'" data-a="'+a+'"'+(v?' data-v="'+v+'"':"")+'>'+ic+'<span>'+t+'</span></button>'}
 function sfoot(){return '<div class="sfoot">'+(S.nb?"":'<div class="note"><button class="nx" data-a="nbx" aria-label="Dismiss">'+IC.x+'</button><b>Sample profiles</b><p>Jurivo is a prototype. Every lawyer and expert here is a placeholder.</p><div><button class="tb" data-a="nbx"><span>Dismiss</span></button><button class="tb dk" data-a="tour"><span>Quick tour</span></button></div></div>')
@@ -577,20 +580,63 @@ P.slice().sort((a,b)=>clk(b).o-clk(a).o).forEach(p=>{if(ids.length<8&&ids.indexO
 const rows=ids.slice(0,8).map(id=>{const p=PM[id],c=clk(p),tg=p.k==="law"?p.a.map(a=>AR[a].n):[ET[p.x][0]],mine=S.conn[id]?"Connected":S.fav[id]?"Saved":"";
 return '<button class="tr" data-a="sel" data-v="'+p.id+'"><span class="td nm">'+mono(p)+'<span class="lt"><b>'+esc(p.n)+'</b><span class="meta">'+esc(p.t)+'</span></span></span><span class="td hm">'+esc(p.city)+'<small>'+esc(dn(p.cc))+'</small></span><span class="td hm">'+c.t+'<small>local time</small></span><span class="td tg hs2">'+tg.slice(0,2).map(x=>'<i>'+esc(x)+'</i>').join("")+(tg.length>2?'<i>+'+(tg.length-2)+'</i>':"")+'</span><span class="td sx"><span class="pz'+(c.o?" on":"")+'"><i></i>'+(c.o?"In court hours":"After hours")+'</span><small>'+(mine||(p.k==="law"?"Lawyer":"Expert"))+'</small></span>'+IC.chev+'</button>'}).join("");
 return '<div class="kpis">'+kpi("Lawyers",law.length,ctry,"countries covered")+kpi("Experts",ex.length,ET.length,"expert fields")+kpi("Open right now",open,pct(open)+"%","of the network")+kpi("Your connections",nc,S.matters.length,"matters saved")+'</div>'
++sunwall()
 +'<div class="charts"><section class="ch">'+chh("Lawyers by field",tb("tab","law",IC.doc,"Fields"))+'<span class="cap">Lawyers</span>'+bars+'</section>'
 +'<section class="ch">'+chh("Reach",tb("tab","atlas",IC.srch,"",'ic')+tb("tab","experts",IC.doc,"Experts"))+rings+'</section>'
 +'<section class="ch">'+chh("Court hours",tb("tab","matters",IC.doc,"Plan"))+'<span class="cap">Profiles open · next 24h</span>'+lines+'<div class="rleg"><span><i class="r0"></i>Lawyers</span><span><i class="r2"></i>Experts</span></div></section></div>'
-+'<div class="sech"><h2>Your network</h2><div class="tact">'+'<button class="ib" data-a="tab" data-v="atlas" aria-label="Search the atlas">'+IC.srch+'</button>'+tb("tab","atlas",IC.doc,"Atlas")+tb("newm","",IC.plus,"New matter","dk")+'</div></div>'
++todayPanel()
++'<div class="sech"><h2>Your network</h2><div class="tact">'+'<button class="ib" data-a="cmdk" aria-label="Search (Ctrl+K)" title="Search (Ctrl+K)">'+IC.srch+'</button>'+tb("tab","atlas",IC.doc,"Atlas")+tb("newm","",IC.plus,"New matter","dk")+'</div></div>'
 +'<div class="tbl"><div class="th"><span>'+P.length+' people</span><span class="hm">Location</span><span class="hm">Time</span><span class="hs2">Fields</span><span>Status</span><span></span></div>'+rows+'</div>'}
+
+/* Follow the sun: the world's legal hubs, open or closed right now */
+const HUBS=[["New York","USA","America/New_York"],["London","UK","Europe/London"],["Frankfurt","Germany","Europe/Berlin"],["Lagos","Nigeria","Africa/Lagos"],["Dubai","UAE","Asia/Dubai"],["Mumbai","India","Asia/Kolkata"],["Singapore","Singapore","Asia/Singapore"],["Tokyo","Japan","Asia/Tokyo"]];
+function hubState(h){const c=clk({tz:h[2],cc:h[1]}),n=new Date(),m=((n.getUTCHours()*60+n.getUTCMinutes()+tzo(h[2]))%1440+1440)%1440,inH=m>=540&&m<1020;
+if(c.o)return{t:c.t,m,cls:"on",s:"Closes in "+cd((1020-m)*6e4)};if(inH)return{t:c.t,m,cls:"we",s:"Weekend"};return{t:c.t,m,cls:"",s:"Opens in "+cd((m<540?540-m:1980-m)*6e4)}}
+function sunwall(){const st=HUBS.map(hubState),n=st.filter(x=>x.cls==="on").length;
+return '<section class="sun" id="sun"><div class="chh"><h3>Follow the sun</h3><span class="sunn"><i></i>'+n+' of '+HUBS.length+' hubs in court hours</span></div><div class="hubs">'+HUBS.map((h,i)=>{const x=st[i],k=P.filter(p=>p.cc===h[1]).length;return '<button class="hub '+x.cls+'" data-a="goc" data-v="'+esc(h[1])+'" title="Show '+esc(dn(h[1]))+' on the atlas"><span class="hn">'+esc(h[0])+'</span><b class="ht">'+x.t+'</b><span class="hd" aria-hidden="true"><i style="left:'+(x.m/1440*100).toFixed(1)+'%"></i></span><span class="hx3">'+x.s+'</span><small>'+k+' on Jurivo</small></button>'}).join("")+'</div></section>'}
+setInterval(()=>{if(S.tab!=="home")return;const e=$("sun");if(e)e.outerHTML=sunwall()},30000);
+
+/* Today: next deadlines and latest messages */
+function todayPanel(){const now=Date.now(),dl=S.dl.filter(d=>d.ts>now-36e5).sort((a,b)=>a.ts-b.ts).slice(0,4);
+const ids=Object.keys(S.chat).filter(id=>PM[id]&&(S.chat[id]||[]).length).slice(-4).reverse();
+return '<div class="today"><section class="ch">'+chh("Upcoming",tb("adddl","",IC.plus,"Deadline"))+(dl.length?dl.map(d=>{const ms=d.ts-now,dt=new Date(d.ts);return '<div class="up'+(ms<1728e5?" hot":"")+'"><span class="ud"><b>'+dt.getDate()+'</b>'+esc(dt.toLocaleString([], {month:"short"}))+'</span><span class="lt"><b>'+esc(d.t)+'</b><span class="meta">'+esc(dt.toLocaleString([], {weekday:"long",hour:"2-digit",minute:"2-digit"}))+'</span></span><span class="cdn">'+(ms<=0?"Now":"In "+cd(ms))+'</span></div>'}).join("")+'<button class="more" data-a="mt2go" data-v="radar">Open the deadline radar'+IC.chev+'</button>':'<div class="emp">'+IC.cal+'<b>No deadlines yet</b><span>Add the next hearing, filing or call and Jurivo counts it down.</span></div>')+'</section>'
++'<section class="ch">'+chh("Messages",tb("tab","chats",IC.chat,"All chats"))+(ids.length?ids.map(id=>{const p=PM[id],m=S.chat[id],l=m[m.length-1];return '<button class="msg" data-a="msg" data-v="'+id+'">'+mono(p)+'<span class="lt"><b>'+esc(p.n)+'</b><span class="meta">'+(l[0]?"You: ":"")+esc(l[1])+'</span></span>'+(S.unread[id]?'<i class="nw" aria-label="Unread"></i>':"")+'</button>'}).join(""):'<div class="emp">'+IC.chat+'<b>No conversations yet</b><span>Open anyone in Your network below and send them a message.</span></div>')+'</section></div>'}
+
+/* ---------- Command palette (Ctrl+K) ---------- */
+const PAL={open:false,q:"",i:0,items:[]};
+function ckItems(q){q=q.trim().toLowerCase();const G2={},add=(g,t,s,a,v,ic)=>{(G2[g]=G2[g]||[]).push({g,t,s,a,v,ic,k:t.toLowerCase().startsWith(q)?0:1})},has=x=>!q||x.toLowerCase().includes(q);
+TABS.forEach(x=>{if(has(x[1]+" "+TTL[x[0]]))add("Go to",x[1],TTL[x[0]],"tab",x[0],'<svg viewBox="0 0 24 24" aria-hidden="true">'+x[2]+'</svg>')});
+[["New matter","Build a team for a new matter","newm",""],["Add a deadline","A hearing, filing or call","adddl",""],["Deadline radar","Every date, counted down","mt2go","radar"],["Share Jurivo","Link and QR code","share",""],["Quick tour","How Jurivo works","tour",""],["Light mode","Appearance","theme","light"],["Dark mode","Appearance","theme","dark"],["Match my device","Appearance","theme","auto"]].forEach(x=>{if(has(x[0]+" "+x[1]))add("Actions",x[0],x[1],x[2],x[3],x[2]==="theme"?IC.gear:IC.plus)});
+if(q){P.forEach(p=>{if(has(p.n+" "+p.t+" "+p.city+" "+p.cc+" "+dn(p.cc)))add("People",p.n,p.t+" · "+p.city+", "+dn(p.cc),"sel",p.id,mono(p))});
+CT.forEach(c=>{if(has(c.n+" "+dn(c.n))){const k=P.filter(p=>p.cc===c.n).length;add("Countries",dn(c.n),k?k+" on Jurivo":"Nobody yet. Invite a colleague","goc",c.n,IC.globe)}});
+AR.forEach((a,i)=>{if(has(a.n+" "+a.d))add("Areas of law",a.n,a.d,"area",String(i),IC.doc)})}
+const cap={"Go to":9,Actions:8,People:6,Countries:4,"Areas of law":5};
+return ["Go to","Actions","People","Countries","Areas of law"].flatMap(g=>(G2[g]||[]).sort((a,b)=>a.k-b.k).slice(0,q?cap[g]:cap[g]))}
+function ckList(){const l=$("ckl");if(!l)return;PAL.items=ckItems(PAL.q);if(PAL.i>=PAL.items.length)PAL.i=Math.max(0,PAL.items.length-1);let g="",h="";
+PAL.items.forEach((it,n)=>{if(it.g!==g){g=it.g;h+='<div class="ckg">'+g+'</div>'}h+='<button class="ckr" role="option" id="ck'+n+'" data-i="'+n+'" aria-selected="'+(n===PAL.i)+'"><span class="cki2">'+it.ic+'</span><span class="lt"><b>'+esc(it.t)+'</b><span class="meta">'+esc(it.s)+'</span></span><kbd>↵</kbd></button>'});
+l.innerHTML=h||'<p class="ckn">Nothing matches “'+esc(PAL.q)+'”. Try a name, a city, a country or an area of law.</p>';const s=$("ck"+PAL.i);if(s)s.scrollIntoView({block:"nearest"});const qi=$("ckq");if(qi)qi.setAttribute("aria-activedescendant",s?s.id:"")}
+function ckOpen(){let el=$("cmdk");if(!el){el=document.createElement("div");el.id="cmdk";$("app").appendChild(el)}PAL.open=true;PAL.q="";PAL.i=0;el.hidden=false;
+el.innerHTML='<div class="ckbg" data-ck="x"></div><div class="ckp" role="dialog" aria-modal="true" aria-label="Search Jurivo"><label class="ckin">'+IC.srch+'<input id="ckq" placeholder="Search people, countries, areas of law, screens" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="ckl"><kbd>Esc</kbd></label><div id="ckl" role="listbox"></div><div class="ckf"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>Ctrl</kbd><kbd>K</kbd> anywhere</span></div></div>';
+ckList();setTimeout(()=>{const q=$("ckq");if(q)q.focus()},0)}
+function ckClose(){const el=$("cmdk");PAL.open=false;if(el){el.hidden=true;el.innerHTML=""}}
+function ckRun(n){const it=PAL.items[n];if(!it)return;ckClose();const b=document.createElement("button");b.hidden=true;b.dataset.a=it.a;if(it.v!=="")b.dataset.v=it.v;$("app").appendChild(b);b.click();b.remove()}
+document.addEventListener("keydown",e=>{const k=e.key.toLowerCase();
+if((e.ctrlKey||e.metaKey)&&k==="k"){e.preventDefault();e.stopPropagation();PAL.open?ckClose():ckOpen();return}
+if(!PAL.open){if(e.key==="/"&&!$("q")&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();ckOpen()}return}
+if(e.key==="Escape"){e.preventDefault();e.stopPropagation();ckClose()}
+else if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();e.stopPropagation();const n=PAL.items.length;if(n){PAL.i=(PAL.i+(e.key==="ArrowDown"?1:n-1))%n;ckList()}}
+else if(e.key==="Enter"){e.preventDefault();e.stopPropagation();ckRun(PAL.i)}},true);
+document.addEventListener("input",e=>{if(e.target.id==="ckq"){PAL.q=e.target.value;PAL.i=0;ckList()}});
+document.addEventListener("click",e=>{if(!PAL.open)return;if(e.target.closest("[data-ck]")){ckClose();return}const r=e.target.closest(".ckr");if(r){ckRun(+r.dataset.i)}},true);
 
 /* ---------- Render ---------- */
 const VIEWS={home,atlas,law,experts,matters,hub,grow,chats,me};
 function applyTheme(){if(S.theme==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.dataset.theme=S.theme}
 function draw(){const t=S.tab,ic=t==="chats"&&S.cur!==null,u=Object.keys(S.unread).length,sc=$("scr"),keep=sc.dataset.t===t&&!ic?sc.scrollTop:0;
 $("app").className=ic?"ic":"";
-$("top").innerHTML=ic?'<button class="ib" data-a="back" aria-label="Back">‹</button><h1>'+esc(PM[S.cur].n)+'</h1>':'<h1>'+TTL[t]+'</h1><div class="tact"><button class="ib" data-a="tab" data-v="atlas" aria-label="Search the atlas">'+IC.srch+'</button>'+tb("share","",IC.share,"Share")+tb("newm","",IC.plus,"New matter","dk")+'</div>';
+$("top").innerHTML=ic?'<button class="ib" data-a="back" aria-label="Back">‹</button><h1>'+esc(PM[S.cur].n)+'</h1>':'<h1>'+TTL[t]+'</h1><div class="tact"><button class="ib" data-a="cmdk" aria-label="Search (Ctrl+K)" title="Search (Ctrl+K)">'+IC.srch+'</button>'+tb("share","",IC.share,"Share")+tb("newm","",IC.plus,"New matter","dk")+'</div>';
 sc.innerHTML=VIEWS[t]();sc.dataset.t=t;sc.scrollTop=keep;
-$("tabs").innerHTML='<div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 2c1.2 7.6 6.4 12.8 14 14-7.6 1.2-12.8 6.4-14 14-1.2-7.6-6.4-12.8-14-14C9.6 14.8 14.8 9.6 16 2z"/><rect x="11" y="11" width="10" height="10" rx="1.5"/></svg></span><b>jurivo</b><button class="ib" data-a="tab" data-v="atlas" aria-label="Search the atlas">'+IC.srch+'</button></div>'+TABS.map(x=>'<button class="nv" data-a="tab" data-v="'+x[0]+'" aria-current="'+(t===x[0])+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+x[2]+'</svg>'+x[1]+(x[0]==="chats"&&u?'<span class="dot">'+u+'</span>':"")+'</button>').join("")+sfoot();
+$("tabs").innerHTML='<div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 2c1.2 7.6 6.4 12.8 14 14-7.6 1.2-12.8 6.4-14 14-1.2-7.6-6.4-12.8-14-14C9.6 14.8 14.8 9.6 16 2z"/><rect x="11" y="11" width="10" height="10" rx="1.5"/></svg></span><b>jurivo</b><button class="ib" data-a="cmdk" aria-label="Search (Ctrl+K)" title="Search (Ctrl+K)">'+IC.srch+'</button></div>'+TABS.map(x=>'<button class="nv" data-a="tab" data-v="'+x[0]+'" aria-current="'+(t===x[0])+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+x[2]+'</svg>'+x[1]+(x[0]==="chats"&&u?'<span class="dot">'+u+'</span>':"")+'</button>').join("")+sfoot();
 $("ov").innerHTML=sheet()+(ic?'<div class="snd"><input class="fi" id="mi" placeholder="Write a message" aria-label="Message"><button class="btn" id="sd">Send</button></div>':"");
 sc.style.paddingBottom=ic?"84px":"22px";if(ic)sc.scrollTop=1e9;if(S.sh&&S.sh.k==="share")makeQR();if(S.sh&&S.sh.k==="book")binfo();
 if(t==="atlas")startGlobe();if(t==="me")inst();
@@ -773,6 +819,9 @@ case"cl":S.sh={k:"cl",q:""};break;
 case"cc":S.cc=v;S.sh=null;S.tab="atlas";if(v)focusC(v);break;
 case"clrcc":S.cc="";break;
 case"nbx":S.nb=1;break;
+case"cmdk":ckOpen();break;
+case"goc":S.tab="atlas";S.cur=null;S.sh=null;S.cc=v;focusC(v);break;
+case"mt2go":S.tab="matters";S.mt2=v;S.cur=null;S.sh=null;break;
 case"newm":S.tab="matters";S.mt2="build";S.cur=null;S.sh=null;break;
 case"favs":S.favOnly=!S.favOnly;break;
 case"fav":toggle(S.fav,v);toast(S.fav[v]?"Saved":"Removed from saved");break;
