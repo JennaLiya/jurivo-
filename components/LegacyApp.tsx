@@ -17,8 +17,13 @@ export default function LegacyApp() {
   const [coreReady, setCoreReady] = useState(false);
 
   useEffect(() => {
-    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    if (!("serviceWorker" in navigator) || !location.protocol.startsWith("http")) return;
+    if (process.env.NODE_ENV === "production") {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
+    } else {
+      // In development the offline cache serves stale pages and chunks, so remove it.
+      navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister())).catch(() => {});
+      if (window.caches) caches.keys().then((ks) => ks.forEach((k) => caches.delete(k))).catch(() => {});
     }
   }, []);
 

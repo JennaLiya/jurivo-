@@ -41,6 +41,9 @@ color-scheme:light}
 :root[data-palette="plum"][data-theme="dark"]{--ac:#E58AC6;--acx:#0D0D0F}
 :root[data-palette="beige"][data-theme="dark"]{--ac:#F07167;--acx:#0D0D0F}
 
+/* Names used by the account and sign-in components */
+:root{--card:var(--sf);--line:var(--ln)}
+
 /* ===== Base ===== */
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -113,6 +116,12 @@ html{padding:20px}body{height:100%}
 @media (min-width:1500px){html{padding:28px}}
 @media (min-width:960px){html{box-sizing:border-box;background:var(--page)}}
 @media (max-width:959px){#app.ic #tabs{display:none}}
+
+/* cloud sync button: floats bottom-right, clear of the top bar */
+.syncbtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;box-shadow:var(--sh2);font-weight:550!important;padding:8px 14px!important}
+.syncbtn:hover{background:var(--sf2)!important}
+#app.ic~.syncbtn{display:none}
+@media (min-width:960px){.syncbtn{right:44px;bottom:44px}}
 
 /* sidebar footer: note card + user */
 .note{position:relative;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:13px 14px;margin:0 0 12px;box-shadow:var(--sh)}

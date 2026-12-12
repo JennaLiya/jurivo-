@@ -231,14 +231,14 @@ export default function CloudSync() {
   }
 
   const pill: React.CSSProperties = {
-    position: "fixed", top: 10, right: 10, zIndex: 1000, font: "500 12px Inter, system-ui, sans-serif",
+    font: "500 12px Inter, system-ui, sans-serif",
     padding: "6px 10px", borderRadius: 999, border: "1px solid var(--line, #ddd)",
     background: "var(--card, #fff)", color: "var(--ink, #111)", cursor: "pointer",
   };
 
   return (
     <>
-      <button style={pill} onClick={() => setOpen(true)} title={session?.user.email ?? ""}>
+      <button className="syncbtn" style={pill} onClick={() => setOpen(true)} title={session?.user.email ?? ""}>
         {session ? (synced ? "● Synced · Account" : "Syncing…") : "Sign in to sync"}
       </button>
       {open && (
