@@ -99,7 +99,7 @@ html{padding:20px}body{height:100%}
 #tabs{grid-column:1;grid-row:1/3;flex-direction:column;overflow-x:visible;overflow-y:auto;border-bottom:0;border-right:1px solid var(--ln);background:var(--side);padding:20px 14px 14px;gap:2px}
 #tabs .brand{display:flex;align-items:center;gap:10px;padding:0 4px 20px}
 #tabs .brand b{flex:1;font-size:17px;font-weight:700;letter-spacing:-.03em}
-.logo svg{width:30px;height:30px;display:block;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}
+.logo svg{width:32px;height:32px;display:block}
 #tabs .nv{width:100%;padding:8px 10px;font-size:14px}
 #tabs .nv[aria-current="true"]{font-weight:600}
 .dot{position:static;margin-left:auto;border:0}
@@ -116,6 +116,20 @@ html{padding:20px}body{height:100%}
 @media (min-width:1500px){html{padding:28px}}
 @media (min-width:960px){html{box-sizing:border-box;background:var(--page)}}
 @media (max-width:959px){#app.ic #tabs{display:none}}
+
+/* Jurivo logo (the original): ring, centre and tilted orbit */
+:root{--logo-ink:#1A1A1A;--logo-orbit:#FFC800}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--logo-ink:#F7E8D2;--logo-orbit:#FFD21F}}
+:root[data-theme="dark"]{--logo-ink:#F7E8D2;--logo-orbit:#FFD21F}
+.logo .lr{fill:none;stroke:var(--logo-ink);stroke-width:6}
+.logo .lc{fill:var(--logo-ink)}
+.logo .lo{fill:none;stroke:var(--logo-orbit);stroke-width:6}
+@media (max-width:959px){
+#top h1{display:flex;align-items:center;gap:10px}
+#top h1::before{content:"";width:30px;height:30px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='none' stroke='%231A1A1A' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='12' fill='%231A1A1A'/%3E%3Cellipse cx='50' cy='50' rx='32' ry='11' transform='rotate(-28 50 50)' fill='none' stroke='%23FFC800' stroke-width='6'/%3E%3C/svg%3E") center/contain no-repeat}
+#app.ic #top h1::before{display:none}}
+@media (max-width:959px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) #top h1::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='none' stroke='%23F7E8D2' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='12' fill='%23F7E8D2'/%3E%3Cellipse cx='50' cy='50' rx='32' ry='11' transform='rotate(-28 50 50)' fill='none' stroke='%23FFD21F' stroke-width='6'/%3E%3C/svg%3E")}}
+@media (max-width:959px){:root[data-theme="dark"] #top h1::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='none' stroke='%23F7E8D2' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='12' fill='%23F7E8D2'/%3E%3Cellipse cx='50' cy='50' rx='32' ry='11' transform='rotate(-28 50 50)' fill='none' stroke='%23FFD21F' stroke-width='6'/%3E%3C/svg%3E")}}
 
 /* cloud sync button: floats bottom-right, clear of the top bar */
 .syncbtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;box-shadow:var(--sh2);font-weight:550!important;padding:8px 14px!important}
